@@ -3,7 +3,7 @@
 FILE NAME:    03-Junction-Tables-Logic.md
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         14-04-2026
 DESCRIPTION:  Resolving Many-to-Many relationships using Associative Entities.
 ===============================================================================
 1. GOAL:       Break down N:M relationships into two 1:N relationships.
