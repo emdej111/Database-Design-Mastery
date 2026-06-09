@@ -3,7 +3,7 @@
 FILE NAME:    03-Check-Constraints-Integrity.sql
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         19-04-2026
 DESCRIPTION:  Adding domain-level integrity rules using CHECK constraints.
 ===============================================================================
 1. GOAL:       Prevent invalid data entries at the source.
