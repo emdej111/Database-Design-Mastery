@@ -3,7 +3,7 @@
 FILE NAME:    01-ACID-Properties-Implementation.md
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         01-05-2026
 DESCRIPTION:  Theoretical framework for reliable database transactions.
 ===============================================================================
 1. GOAL:       Define how the system ensures Atomicity, Consistency, Isolation, and Durability.
