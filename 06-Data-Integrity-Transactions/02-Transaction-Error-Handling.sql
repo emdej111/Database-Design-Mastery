@@ -3,7 +3,7 @@
 FILE NAME:    02-Transaction-Error-Handling.sql
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         01-05-2026
 DESCRIPTION:  Implementing TRY...CATCH logic with COMMIT and ROLLBACK.
 ===============================================================================
 1. GOAL:       Ensure inventory stock and order records remain synchronized.
