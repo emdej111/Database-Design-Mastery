@@ -3,7 +3,7 @@
 FILE NAME:    01-Clustered-vs-NonClustered-Indexes.sql
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         19-04-2026
 DESCRIPTION:  Optimizing data retrieval paths through strategic indexing.
 ===============================================================================
 1. GOAL:       Improve query performance for frequent search filters.
