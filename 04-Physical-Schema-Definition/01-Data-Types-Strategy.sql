@@ -3,7 +3,7 @@
 FILE NAME:    01-Data-Types-Strategy.sql
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         17-04-2026
 DESCRIPTION:  Defining the physical storage layer using optimized data types.
 ===============================================================================
 1. GOAL:       Create 'Products' and 'Categories' tables with precise types.
