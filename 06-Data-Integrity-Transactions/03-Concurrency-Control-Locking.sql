@@ -3,7 +3,7 @@
 FILE NAME:    03-Concurrency-Control-Locking.sql
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         01-05-2026
 DESCRIPTION:  Managing simultaneous data access to prevent race conditions.
 ===============================================================================
 1. GOAL:       Understand and demonstrate Isolation Levels (e.g., Read Committed).
