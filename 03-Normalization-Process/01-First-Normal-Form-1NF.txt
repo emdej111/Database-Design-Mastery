@@ -3,7 +3,7 @@
 FILE NAME:    01-First-Normal-Form-1NF.md
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         14-04-2026
 DESCRIPTION:  Ensuring atomicity of data and removing multi-valued attributes.
 ===============================================================================
 1. GOAL:       Achieve 1NF by ensuring each cell contains a single value.
