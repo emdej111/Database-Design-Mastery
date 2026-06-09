@@ -3,7 +3,7 @@
 FILE NAME:    02-Primary-Foreign-Key-Setup.sql
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         19-04-2026
 DESCRIPTION:  Enforcing relational integrity through PK and FK constraints.
 ===============================================================================
 1. GOAL:       Establish reliable links between Orders, Customers, and Products.
