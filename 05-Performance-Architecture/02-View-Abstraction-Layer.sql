@@ -3,7 +3,7 @@
 FILE NAME:    02-View-Abstraction-Layer.sql
 PROJECT:      SmartInventory System
 AUTHOR:       emdej111 - Monika Jurak
-DATE:         13-04-2026
+DATE:         23-04-2026
 DESCRIPTION:  Creating a simplified data interface for application developers.
 ===============================================================================
 1. GOAL:       Abstract complex multi-table JOINs into simple virtual tables.
