@@ -2,8 +2,12 @@
 
 This repository contains a professional-grade database design for a **Smart Inventory System**. It covers the entire lifecycle of database engineering, from initial requirements analysis to advanced performance optimization and transactional integrity.
 
-## Project Roadmap
+## Context & Origin
+The structural goals and core requirements in this project are adapted and reformulated from a professional **Database Administrator (DBA)** course curriculum. 
 
+While the fundamental database specifications were derived from the course assignments, all **architectural designs, SQL scripts, performance optimizations, and transactional safety layers** in this repository were implemented from scratch to fit the specific needs of the SmartInventory System.
+
+## Project Roadmap
 The project is organized into six logical phases:
 
 ### 1. Requirements Analysis
