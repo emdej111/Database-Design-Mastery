@@ -180,3 +180,10 @@ The project is organized into six phases. The scripts in the root folder are the
 ## Author
 **Monika Jurak** (emdej111)
 * *Date:* April - December 2026
+
+## My other repositories
+
+- [SQL-Portfolio-AdventureWorks2022](https://github.com/emdej111/SQL-Portfolio-AdventureWorks2022) - working with someone else's database
+- [Database-Design-Mastery](https://github.com/emdej111/Database-Design-Mastery) - designing my own **(this one)**
+- [SmartInventory-Operations](https://github.com/emdej111/SmartInventory-Operations) - keeping it running in production
+- [Oracle-to-SQLServer-Migration](https://github.com/emdej111/Oracle-to-SQLServer-Migration) - migrating between two databases
