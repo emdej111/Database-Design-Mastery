@@ -7,7 +7,7 @@ DATE:         01-05-2026
 DESCRIPTION:  Implementing TRY...CATCH logic with COMMIT and ROLLBACK.
 ===============================================================================
 1. GOAL:       Ensure inventory stock and order records remain synchronized.
-2. TABLES:     dbo.Orders, dbo.OrderDetails, dbo.Products.
+2. TABLES:     dbo.Orders, dbo.OrderDetails, dbo.Inventory.
 3. LOGIC:      Wrap multiple DML statements in a transaction block. 
                If any step fails, ROLLBACK all changes to the last consistent state.
 ===============================================================================
@@ -17,21 +17,22 @@ BEGIN TRY
     BEGIN TRANSACTION;
 
     -- 1. Create the Order Header
+    -- A new order always starts as 'Pending'
     INSERT INTO dbo.Orders (customer_id, order_date, status)
-    VALUES (10, GETDATE(), 'Processing');
+    VALUES (10, GETDATE(), 'Pending');
 
     -- Capture the new Order ID for the next step
     DECLARE @NewOrderID INT = SCOPE_IDENTITY();
 
     -- 2. Add an item to the Order (OrderDetails)
     INSERT INTO dbo.OrderDetails (order_id, product_id, quantity, unit_price)
-    VALUES (@NewOrderID, 501, 2, 19.99);
+    VALUES (@NewOrderID, 6, 2, 19.99);
 
-    -- 3. Deduct stock from the Inventory (Products table)
-    -- This will fail if our CHECK constraint (StockLevel >= 0) is violated!
-    UPDATE dbo.Products
-    SET reorder_level = reorder_level - 2
-    WHERE product_id = 501;
+    -- 3. Ship the Order. The trigger trg_Orders_DeductStock deducts the stock from Inventory.
+    -- This will fail if our CHECK constraint (quantity_on_hand >= 0) is violated!
+    UPDATE dbo.Orders
+    SET status = 'Shipped'
+    WHERE order_id = @NewOrderID;
 
     -- If we reached this point without errors, save everything!
     COMMIT TRANSACTION;

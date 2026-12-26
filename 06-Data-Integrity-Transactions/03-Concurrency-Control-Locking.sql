@@ -22,10 +22,11 @@ BEGIN TRANSACTION;
     -- We use (UPDLOCK) to tell the database:
     -- "I am reading this now, but I intend to update it. Don't let anyone else touch it!"
     DECLARE @CurrentStock INT;
+    DECLARE @NewOrderID INT;
 
-    SELECT @CurrentStock = reorder_level
-    FROM dbo.Products WITH (UPDLOCK)
-    WHERE product_id = 501;
+    SELECT @CurrentStock = quantity_on_hand
+    FROM dbo.Inventory WITH (UPDLOCK)
+    WHERE product_id = 6;
 
     -- 3. Business Logic: Can we actually sell it?
     IF @CurrentStock >= 1
@@ -33,9 +34,19 @@ BEGIN TRANSACTION;
         -- Simulate a small delay (thinking time)
         -- WAITFOR DELAY '00:00:05';
 
-        UPDATE dbo.Products
-        SET reorder_level = reorder_level - 1
-        WHERE product_id = 501;
+        -- Create the order and ship it. The trigger trg_Orders_DeductStock deducts
+        -- the stock, so we do not update Inventory here a second time.
+        INSERT INTO dbo.Orders (customer_id, status)
+        VALUES (10, 'Pending');
+
+        SET @NewOrderID = SCOPE_IDENTITY();
+
+        INSERT INTO dbo.OrderDetails (order_id, product_id, quantity, unit_price)
+        VALUES (@NewOrderID, 6, 1, 19.99);
+
+        UPDATE dbo.Orders
+        SET status = 'Shipped'
+        WHERE order_id = @NewOrderID;
 
         PRINT 'Sale successful! Item reserved.';
         COMMIT TRANSACTION;
