@@ -7,6 +7,68 @@ The structural goals and core requirements in this project are adapted and refor
 
 While the fundamental database specifications were derived from the course assignments, all **architectural designs, SQL scripts, performance optimizations, and transactional safety layers** in this repository were implemented from scratch to fit the specific needs of the SmartInventory System.
 
+## Entity Relationship Diagram
+
+```mermaid
+erDiagram
+    Categories ||--o{ Products : "groups"
+    Suppliers ||--o{ Products : "supplies"
+    Products ||--o| Inventory : "is stocked as"
+    Customers ||--o{ Orders : "places"
+    Orders ||--o{ OrderDetails : "contains"
+    Products ||--o{ OrderDetails : "is sold in"
+
+    Categories {
+        int category_id PK
+        nvarchar category_name UK
+        nvarchar description
+    }
+    Suppliers {
+        int supplier_id PK
+        nvarchar company_name
+        nvarchar contact_email
+        smallint lead_time_days
+    }
+    Customers {
+        int customer_id PK
+        nvarchar first_name
+        nvarchar last_name
+        nvarchar email UK
+    }
+    Products {
+        int product_id PK
+        int category_id FK
+        int supplier_id FK
+        nvarchar sku UK
+        nvarchar product_name
+        decimal unit_price "current price"
+        smallint reorder_level "threshold, not stock"
+        bit is_active
+    }
+    Inventory {
+        int inventory_id PK
+        int product_id FK, UK
+        int quantity_on_hand
+        nvarchar warehouse_bin_location
+    }
+    Orders {
+        int order_id PK
+        int customer_id FK
+        datetime order_date
+        nvarchar status
+        datetime2 created_at
+    }
+    OrderDetails {
+        int order_detail_id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+        decimal unit_price "price at time of sale"
+    }
+```
+
+The diagram shows what the database really enforces. An order can exist without lines and a product without an `Inventory` row, so those sides are "zero or more" and "zero or one".
+
 ## Project Roadmap
 The project is organized into six logical phases:
 
